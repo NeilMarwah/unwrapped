@@ -386,4 +386,4 @@ select{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns
 .splitB{padding:5cqw 7cqw 6cqw}
 .splitB .body{font-size:4.4cqw;margin-top:2cqw!important}
 .splitB .unit,.splitA .unit{font-size:4cqw}
-.splitA .unit{padding-right:24cqw}
+.splitA{padding-bottom:14cqw;position:relative;z-index:2}

@@ -429,12 +429,13 @@ R.split = s => {
   <div class="splitA a fromT" style="--d:100ms;flex:${share}">
     <div class="splitin"><div class="kicker">${esc(s.kicker)}</div>
       <div class="num fit1" data-max="34" style="margin-top:auto">${esc(s.a.value)}</div><div class="unit">${esc(s.a.label)}</div></div>
+    ${s.mult ? `<div class="stamp a pop" style="--d:1200ms;bottom:-12cqw">&times;${s.mult >= 10 ? Math.round(s.mult) : s.mult.toFixed(1)}</div>` : ''}
   </div>
   <div class="splitB a fromB" style="--d:500ms;flex:${1 - share}">
     <div class="splitin"><div class="num fit1" data-max="30">${esc(s.b.value)}</div><div class="unit">${esc(s.b.label)}</div>
       <div class="body" style="margin-top:3cqw">${esc(s.line)}</div></div>
   </div>
-  ${s.mult ? `<div class="stamp a pop" style="--d:1200ms;top:calc(${share * 100}% - 12cqw)">&times;${s.mult >= 10 ? Math.round(s.mult) : s.mult.toFixed(1)}</div>` : ''}`;
+  `;
 };
 
 R.eras = s => `
