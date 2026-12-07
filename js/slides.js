@@ -175,6 +175,7 @@ function toSpec(ins, A, cut) {
       return { ...base, kicker: ln.kicker || 'Your longest prompt', words: p.words, text: p.text, date: p.date, line: ln.line || '' };
     }
     case 'split': {
+      const novelsOf = (n) => (n >= 1 ? `${n >= 10 ? Math.round(n) : (+n).toFixed(1)} novels` : `${Math.round(n * 100)}% of a novel`);
       const t = s.totals || {};
       let sp;
       if (id === 'weekend' && s.weekend) {
@@ -185,7 +186,7 @@ function toSpec(ins, A, cut) {
         sp = { kicker: 'Then, the plot twist', a: { value: fmt(d.count ?? r.count ?? 0), label: 'times you were rude', n: d.count ?? r.count }, b: { value: fmt(d.thanksAfter ?? r.thanksAfter ?? 0), label: 'times you said thanks right after', n: d.thanksAfter ?? r.thanksAfter } };
       } else {
         if (!(s.ratio > 0 && t.userWords > 0)) return null;
-        sp = { kicker: 'Who talked more', a: { value: compact(t.userWords), label: 'words you wrote', n: t.userWords }, b: { value: compact(t.assistantWords), label: 'words it wrote back', n: t.assistantWords }, mult: s.ratio };
+        sp = { kicker: 'Who talked more', a: { value: compact(t.userWords), label: `words you wrote \u00b7 ${novelsOf(d.userNovels ?? t.userWords / 90000)}`, n: t.userWords }, b: { value: compact(t.assistantWords), label: `words it wrote back \u00b7 ${novelsOf(d.assistantNovels ?? t.assistantWords / 90000)}`, n: t.assistantWords }, mult: s.ratio };
       }
       const A1 = d.a ?? sp.a, B1 = d.b ?? sp.b;
       if (!(num(A1.n ?? parseFloat(A1.value)) > 0) || !(num(B1.n ?? parseFloat(B1.value)) > 0)) return null;

@@ -22,7 +22,7 @@
 
 export const CUT_TARGETS = {
   // min is SOFT: it only triggers threshold/cap relaxation; the cut may end shorter (no padding).
-  quick: { min: 12, max: 17 },
+  quick: { min: 12, max: 18 },
   deep: { min: 20, max: 34 },
   sparse: { min: 8, max: 11 },
 };
@@ -33,7 +33,7 @@ export const FAMILY_OF = {
   texting: 'texting', cheating: 'school',
   nightOwl: 'time', peakTime: 'time', weekday: 'time', weekend: 'time', months: 'time', trend: 'time', heatmap: 'time', streak: 'time', busiestDay: 'time',
   shortPrompts: 'prompting', openers: 'prompting', longPrompt: 'prompting', longestPaste: 'prompting', regenerations: 'prompting', ratio: 'prompting',
-  volume: 'volume', wordsWritten: 'volume', codeBlocks: 'volume', longestConvo: 'volume',
+  volume: 'volume', codeBlocks: 'volume', longestConvo: 'volume',
   intro: 'intro', sources: 'models', topTopics: 'topics', categories: 'topics', firstChat: 'first', overview: 'overview',
   eras: 'eras', archetype: 'archetype', growth: 'growth', prediction: 'prediction', summary: 'summary',
 };
@@ -185,10 +185,13 @@ export function buildInsights({ stats, categories = [], topics = [], months = []
     add('sources', 'sources', 1, 'models', 1, BOTH, data, facts, { core: true });
   }
 
-  if (stats.wordsEquivalent.novels >= 0.5) {
-    add('wordsWritten', 'bigNumber', 1, 'volume', 0.3 + stats.wordsEquivalent.novels / 5, BOTH, {
-      value: stats.totals.userWords, novels: stats.wordsEquivalent.novels, assistantWords: stats.totals.assistantWords,
-    }, `${fmt(stats.totals.userWords)} words written = ${stats.wordsEquivalent.novels} novels. AI wrote ${fmt(stats.totals.assistantWords)} back.`);
+  // ratio (you vs AI words) is core in both cuts like the hour chart, but exempt from family caps.
+  if (stats.ratio > 0 && stats.totals.userWords > 0 && stats.totals.assistantWords > 0) {
+    add('ratio', 'split', 1, 'ratio', 1, BOTH, {
+      ratio: stats.ratio, userWords: stats.totals.userWords, assistantWords: stats.totals.assistantWords,
+      userNovels: r2(stats.totals.userWords / 90000), assistantNovels: r2(stats.totals.assistantWords / 90000),
+      left: { label: 'You', value: stats.totals.userWords }, right: { label: 'AI', value: stats.totals.assistantWords },
+    }, `You wrote ${fmt(stats.totals.userWords)} words (${r2(stats.totals.userWords / 90000)} novels); AI wrote ${fmt(stats.totals.assistantWords)} (${r2(stats.totals.assistantWords / 90000)} novels), ${stats.ratio}x more.`, { core: true });
   }
 
   // --- act 2: when
@@ -366,12 +369,6 @@ export function buildInsights({ stats, categories = [], topics = [], months = []
     const o = stats.openers[0];
     add('openers', 'bigNumber', 4, 'prompts', o.count >= 25 ? 0.4 + o.count / 500 : 0, BOTH, { phrase: o.phrase, count: o.count, list: stats.openers },
       `Favorite opener: "${o.phrase}" x${fmt(o.count)}. Next: ${stats.openers.slice(1, 3).map((x) => `"${x.phrase}" x${x.count}`).join(', ')}.`);
-  }
-  if (stats.ratio > 0) {
-    add('ratio', 'split', 4, 'ratio', stats.ratio >= 8 || stats.ratio <= 1.2 ? 0.5 : 0.2, BOTH, {
-      ratio: stats.ratio, userWords: stats.totals.userWords, assistantWords: stats.totals.assistantWords,
-      left: { label: 'You', value: stats.totals.userWords }, right: { label: 'AI', value: stats.totals.assistantWords },
-    }, `AI wrote ${stats.ratio}x more words than you (${fmt(stats.totals.assistantWords)} vs ${fmt(stats.totals.userWords)}).`);
   }
   if (stats.regen) {
     const rg = stats.regen;
@@ -617,12 +614,17 @@ export function selectInsights(insights, { cut = 'quick', sparse = false, vetoes
   }
   chosen.sort((a, b) => a - b);
   const result = [];
-  let qi = 0;
+  const left = [...qs];
   items.forEach((it, idx) => {
     result.push(it);
-    if (chosen.includes(idx) && qi < qs.length) result.push({ ...qs[qi++], act: it.act });
+    if (chosen.includes(idx) && left.length) {
+      // prefer the next quote whose family differs from both neighbours (avoids a quote after a same-family slide)
+      const nf = items[idx + 1]?.family;
+      const k = Math.max(0, left.findIndex((q) => q.family !== it.family && q.family !== nf));
+      result.push({ ...left.splice(k, 1)[0], act: it.act });
+    }
   });
-  while (qi < qs.length) result.splice(Math.max(1, result.length - 2), 0, qs[qi++]);
+  while (left.length) result.splice(Math.max(1, result.length - 2), 0, left.shift());
 
   const fixed = separateFamilies(result);
   return fixed.map((i) => {

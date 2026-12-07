@@ -5537,10 +5537,6 @@
     "kicker": "Your AI situationship",
     "line": "ChatGPT got 385 chats. Claude got 141, Gemini 84, and AI Studio got 3 pity visits."
    },
-   "wordsWritten": {
-    "kicker": "Two thirds of a novel",
-    "line": "59,910 words typed, mostly \"fix it\" variations. The AI wrote 183,011 words back and never once asked for a break."
-   },
    "nightOwl": {
     "kicker": "Nothing good happens at 2AM",
     "line": "580 messages between midnight and 5am, 195 of them at 2AM alone. Sleep is a suggestion."
@@ -5631,7 +5627,7 @@
    },
    "ratio": {
     "kicker": "One of you talks",
-    "line": "The AI wrote 183,011 words to your 59,910. You talk like a telegram and get answers like a podcast."
+    "line": "You wrote 59,910 words. It wrote 183,011 back. You are the manager who replies \"k\" and expects a miracle."
    },
    "regenerations": {
     "kicker": "Try again, but different",
@@ -5950,26 +5946,36 @@
    "facts": "Used 4 AIs: ChatGPT 63%, Claude 23%, Gemini 14%, AI Studio 0%. Top model: gpt-5."
   },
   {
-   "id": "wordsWritten",
-   "kind": "bigNumber",
+   "id": "ratio",
+   "kind": "split",
    "act": 1,
-   "group": "volume",
-   "family": "volume",
-   "core": false,
-   "score": 0.43,
+   "group": "ratio",
+   "family": "prompting",
+   "core": true,
+   "score": 1,
    "cuts": [
     "quick",
     "deep"
    ],
    "force": false,
    "data": {
-    "value": 59910,
-    "novels": 0.67,
+    "ratio": 3.05,
+    "userWords": 59910,
     "assistantWords": 183011,
-    "kicker": "Two thirds of a novel",
-    "line": "59,910 words typed, mostly \"fix it\" variations. The AI wrote 183,011 words back and never once asked for a break."
+    "userNovels": 0.67,
+    "assistantNovels": 2.03,
+    "left": {
+     "label": "You",
+     "value": 59910
+    },
+    "right": {
+     "label": "AI",
+     "value": 183011
+    },
+    "kicker": "One of you talks",
+    "line": "You wrote 59,910 words. It wrote 183,011 back. You are the manager who replies \"k\" and expects a miracle."
    },
-   "facts": "59,910 words written = 0.67 novels. AI wrote 183,011 back."
+   "facts": "You wrote 59,910 words (0.67 novels); AI wrote 183,011 (2.03 novels), 3.05x more."
   },
   {
    "id": "nightOwl",
@@ -10481,36 +10487,6 @@
     "line": "\"Can you\" opened 169 prompts and \"ok but\" opened 102. Polite request, then immediate pushback. Every time."
    },
    "facts": "Favorite opener: \"can you\" x169. Next: \"thank you\" x112, \"what should\" x107."
-  },
-  {
-   "id": "ratio",
-   "kind": "split",
-   "act": 4,
-   "group": "ratio",
-   "family": "prompting",
-   "core": false,
-   "score": 0.2,
-   "cuts": [
-    "quick",
-    "deep"
-   ],
-   "force": false,
-   "data": {
-    "ratio": 3.05,
-    "userWords": 59910,
-    "assistantWords": 183011,
-    "left": {
-     "label": "You",
-     "value": 59910
-    },
-    "right": {
-     "label": "AI",
-     "value": 183011
-    },
-    "kicker": "One of you talks",
-    "line": "The AI wrote 183,011 words to your 59,910. You talk like a telegram and get answers like a podcast."
-   },
-   "facts": "AI wrote 3.05x more words than you (183,011 vs 59,910)."
   },
   {
    "id": "regenerations",

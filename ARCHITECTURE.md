@@ -122,7 +122,7 @@ Narrative = {
   overview: { short, long },                 // how they actually used AI overall: 1–2 sentences / 4–6 sentences (Deep)
   topTopics: [{ label, line }],              // 5, order = rank
   lines: {                                   // one roast-y sentence each, about the matching stat
-    volume, wordsWritten, ratio, nightOwl, peakTime, streak, busiestDay,
+    volume, ratio, nightOwl, peakTime, streak, busiestDay,
     longestConvo, manners, frustration, promptLength, regenerations, topModel, multiModel
   },
   eras: [{ months, name, line }],            // 3–4 chronological "eras" (Deep)
@@ -159,7 +159,7 @@ Design rules (Spotify-Wrapped grammar, not AI slop):
 5. **New analyses:** longest prompt, weekday, month, weekday×hour heatmap, weekend vs weekday, H1 vs H2 trend, apologies-after-insults, openers.
 6. **Fixed personality list** (16 archetypes) chosen deterministically from data; the LLM only writes the roast for it.
 7. **Learning timeline** fills the "what you learned" slide: month by month what they figured out.
-8. **Both cuts slightly longer:** Quick 15–17 slides (≈4–5 min), Deep 30–34 slides (≈8–9 min).
+8. **Both cuts slightly longer:** Quick 15–18 slides (≈4–5 min), Deep 30–34 slides (≈8–9 min).
 9. Cost still < $0.20 for a heavy year.
 
 ## 5.1 Regenerations — what the exports actually contain
@@ -248,7 +248,6 @@ Insight = {
 | intro | intro | 1 | intro | — |
 | volume | bigNumber | 1 | volume | — (userMessages) |
 | sources | sources | 1 | models | — (sources + topModels; always) |
-| wordsWritten | bigNumber | 1 | volume | novels ≥ 0.5 → 0.3 + novels/5 |
 | nightOwl | bars(byHour) | 2 | time | **core, both cuts**: used when lateNight.share ≥ 0.12 (caption e.g. "34% of your messages landed between midnight and 5AM. Go to bed.") |
 | peakTime | bars(byHour) | 2 | time | **core, both cuts**: used instead when lateNight.share < 0.12 (caption about the peak hour). Exactly one of nightOwl/peakTime always exists; it counts toward the `time` family cap but is never the slide dropped (weekday/weekend/etc. go first) |
 | weekday | weekday | 2 | time2 | (max/mean − 1.12)/0.5 |
@@ -271,7 +270,7 @@ Insight = {
 | frustration | bigNumber | 4 | frustration | (caps+again+stillBroken+wrongs)/userMessages × 20 |
 | shortPrompts | bigNumber | 4 | prompts | (shortestPromptsShare − 0.15)/0.3 |
 | openers | bigNumber | 4 | prompts | top opener count ≥ 25 ? 0.4 + count/500 : 0 |
-| ratio | split | 4 | ratio | ratio ≥ 8 or ≤ 1.2 ? 0.5 : 0.2 |
+| ratio | split | 1 | ratio | core (always on in both cuts when userWords and assistantWords > 0; sits after sources; exempt from family caps like core slides). Folds in the old `wordsWritten` slide (removed from selection; `stats.wordsEquivalent` kept): data has `userNovels`/`assistantNovels` (words/90000); both sides render symmetrically "N words · X novels" |
 | regenerations | bigNumber | 4 | regen | regen.available && count ≥ 200 && rate > 0.02 ? 0.4 + count/1500 : 0 |
 | codeBlocks | bigNumber | 3 | code | codeBlocksReceived ≥ 100 ? 0.35 : 0 |
 | firstChat | text | 1 | first | 0.3 (deep) |
@@ -283,7 +282,7 @@ Insight = {
 | growth | timeline | 6 | growth | — (Quick: 3 items; Deep: all months with `learned`) |
 | prediction | text | 6 | prediction | deep |
 | summary | summary | 6 | summary | — |
-**Selection**: drop vetoed + score 0 + missing data. Quick = all core (with quick cut) + optional by score desc, ≤1 per group, score ≥ 0.3 (relaxes to 0.15 only if under ~12), stop at 17. Deep = core + optional ≤2 per group, score ≥ 0.2 (no relaxation), stop at 34. No filler: an optional insight below its threshold is never included; a thin pool just gives a shorter cut (soft minimums: Deep ~20, Quick ~12, sparse ~8). LLM wildcards (0.7) outrank weak stats. Then order by `act`, interleaving quotes so no two quotes are adjacent and a quote follows each behavior slide where possible. Sparse → Quick only, target 8–11.
+**Selection**: drop vetoed + score 0 + missing data. Quick = all core (with quick cut) + optional by score desc, ≤1 per group, score ≥ 0.3 (relaxes to 0.15 only if under ~12), stop at 18 (core `ratio` may push Quick one past 17). Deep = core + optional ≤2 per group, score ≥ 0.2 (no relaxation), stop at 34. No filler: an optional insight below its threshold is never included; a thin pool just gives a shorter cut (soft minimums: Deep ~20, Quick ~12, sparse ~8). LLM wildcards (0.7) outrank weak stats. Then order by `act`, interleaving quotes so no two quotes are adjacent and a quote follows each behavior slide where possible. Sparse → Quick only, target 8–11.
 
 ## 5.6 Narrative v2 (LLM synth output)
 ```js
@@ -336,7 +335,7 @@ Insight `cheating` (kind bigNumber, act 4, group 'school', cuts both): score = c
 ## 5.11 Single-provider users (very common) — must feel complete, not degraded
 - `sources` insight adapts its `data.mode`: `'multi'` (≥2 providers: per-provider split + top models), `'models'` (1 provider, ≥2 models: split by model inside it, e.g. GPT-5 62% / GPT-4o 30% / o3 8%), `'loyal'` (1 provider, 1 known model or unknown models: a "ride or die" slide — "100% ChatGPT. Didn't even open another tab." + months active with it).
 - Copy never says "you used 1 of 4 AIs" and never shows empty provider bars. Provider-specific notes (e.g. regenerations exist only in ChatGPT/Claude exports) are omitted when that provider is absent.
-- Archetype `hopper` only eligible when mode = 'multi'. Selection targets (Quick 15–17, Deep 30–34) must still be reachable for a heavy single-provider user — tests must include a ChatGPT-only and a Gemini-only (no model names, no assistant timestamps) fixture user.
+- Archetype `hopper` only eligible when mode = 'multi'. Selection targets (Quick 15–18, Deep 30–34) must still be reachable for a heavy single-provider user — tests must include a ChatGPT-only and a Gemini-only (no model names, no assistant timestamps) fixture user.
 
 ## 5.12 How much you talked about each topic
 Each `analysis.topics[i]` and `analysis.categories[i]` also carries, computed locally from its member conversations (exact, free):
@@ -369,7 +368,7 @@ Groups stop exact duplicates; **families** stop the same *joke* repeating. Every
 | school | cheating, quotes tagged cheating |
 | time | nightOwl, peakTime, weekday, weekend, months, trend, heatmap, streak, busiestDay |
 | prompting | shortPrompts, openers, longPrompt, longestPaste, regenerations, ratio, quotes tagged begging/chaos/bro |
-| volume | volume, wordsWritten, codeBlocks, longestConvo |
+| volume | volume, codeBlocks, longestConvo |
 Caps (counting quotes): **Quick ≤ 2 per family, Deep ≤ 3 per family** — except `time` (Deep ≤ 4) and core slides, which don't count against caps. Within a family the highest-scoring insight wins; the rest drop. The hour-of-day chart (nightOwl/peakTime) is always present and counts toward `time`. The Rude Wall absorbs its siblings: thanksAfter and apologies become lines inside the wall finale, not separate slides, whenever rudeWall is selected.
 **Quote diversity:** quote picks must cover different families; at most 1 hostility quote in Quick, 2 in Deep; no two quotes from the same conversation or month in Quick. The synth prompt states this, and selection enforces it (swap in the next-best candidate quote from an under-used family).
 No two consecutive slides from the same family (reorder within act).

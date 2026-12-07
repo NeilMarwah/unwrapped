@@ -300,3 +300,32 @@ test('hour-of-day chart is always present in both cuts (nightOwl >=12% late, els
   assert.ok(selectInsights(ins, { cut: 'quick' }).some((i) => i.id === 'peakTime'));
   assert.ok(!ins.some((i) => i.id === 'nightOwl'));
 });
+
+test('ratio (you vs AI words) is core: always selected in both cuts, right after sources, caps-exempt', () => {
+  const r = byId(P.insights, 'ratio');
+  assert.ok(r.core && r.score === 1 && r.act === 1 && r.kind === 'split');
+  for (const cut of ['quick', 'deep']) {
+    const sel = selectInsights(P.insights, { cut });
+    const ids = sel.map((i) => i.id);
+    assert.ok(ids.includes('ratio'), `${cut} missing ratio`);
+    const ri = ids.indexOf('ratio');
+    assert.ok(ri > ids.indexOf('sources') && ri < ids.indexOf('nightOwl') + (ids.includes('nightOwl') ? 0 : 99) && (ids.indexOf('peakTime') < 0 || ri < ids.indexOf('peakTime')), `${cut} order ${ids}`);
+    assert.notEqual(sel[ri - 1].family, 'prompting');
+    assert.notEqual(sel[ri + 1].family, 'prompting');
+  }
+  assert.equal(CUT_TARGETS.quick.max, 18);
+  // core does not count against the prompting cap
+  const base = selectInsights(P.insights.filter((i) => i.id !== 'ratio'), { cut: 'quick' }).filter((i) => i.family === 'prompting').length;
+  const withR = selectInsights(P.insights, { cut: 'quick' }).filter((i) => i.family === 'prompting' && i.id !== 'ratio').length;
+  assert.equal(withR, base);
+  // absent when either side has zero words
+  assert.ok(!buildInsights({ stats: mkStats({ totals: { ...P.stats.totals, assistantWords: 0 } }), categories: P.categories, topics: [], months: [], quoteCandidates: P.quoteCandidates, archetype: P.archetype, narrative: null }).some((i) => i.id === 'ratio'));
+});
+
+test('ratio folds in words-written: both sides carry novels, no standalone wordsWritten', () => {
+  const r = byId(P.insights, 'ratio').data;
+  assert.equal(r.userNovels, Math.round(r.userWords / 900) / 100);
+  assert.equal(r.assistantNovels, Math.round(r.assistantWords / 900) / 100);
+  assert.ok(!P.insights.some((i) => i.id === 'wordsWritten'));
+  for (const cut of ['quick', 'deep']) assert.ok(!selectInsights(P.insights, { cut }).some((i) => i.id === 'wordsWritten'));
+});

@@ -140,7 +140,7 @@ function topicLines(topics, stats) {
 
 /** Every insight id in the §5.5 catalog (plus legacy line keys) gets a template. */
 export const TEMPLATE_IDS = [
-  'intro', 'volume', 'sources', 'wordsWritten', 'nightOwl', 'peakTime', 'weekday', 'weekend', 'months', 'trend',
+  'intro', 'volume', 'sources', 'nightOwl', 'peakTime', 'weekday', 'weekend', 'months', 'trend',
   'heatmap', 'streak', 'busiestDay', 'topTopics', 'categories', 'longestConvo', 'longPrompt', 'longestPaste',
   'rudeWall', 'thanksAfter', 'texting', 'manners', 'apologies', 'frustration', 'shortPrompts', 'openers', 'ratio',
   'regenerations', 'codeBlocks', 'cheating', 'firstChat', 'overview', 'eras', 'archetype', 'growth', 'prediction',
@@ -226,7 +226,6 @@ export function templateLines(s, { topics = [], categories = [], months = [], ar
     sources: prov.count > 1
       ? L('Your AI harem', `${prov.count} different AIs. ${top ? `${top.model} got ${fmt(top.messages)} messages and the rest got a polite lie.` : 'Commitment is not your thing.'}`)
       : L('Ride or die', `${prov.present[0] ? `Monogamous with ${nameOf(prov.present[0][0])}` : 'One assistant'}, ${fmt(prov.present[0]?.[1] ?? t.conversations)} chats. Never opened another tab. Loyalty or inertia, you decide.`),
-    wordsWritten: L('Word count', `You typed ${fmt(t.userWords)} words. That is ${novelText}, minus the plot and the editor.`),
     nightOwl: night >= 0.06
       ? L('After midnight', `${fmt(s.lateNight?.messages)} messages between midnight and 5am. "pls just give me the code" hits different at 3AM.`)
       : L('Early to bed', `Only ${pct(night)} came after midnight. Healthy. Suspicious, but healthy.`),
@@ -282,7 +281,7 @@ export function templateLines(s, { topics = [], categories = [], months = [], ar
       ? `You opened ${fmt(opener.count)} prompts with "${opener.phrase}". That is not a greeting, that is a tic.`
       : 'You never open the same way twice. Creative, or lost.'),
     ratio: L('Who talks more', ratio >= 1
-      ? `For every word you typed, it wrote ${ratio.toFixed(1)}. One of you does the talking, and it is not you.`
+      ? `You wrote ${fmt(t.userWords)} words. It wrote ${fmt(t.assistantWords)} back. You are the manager who replies "k" and expects a miracle.`
       : 'You out-talked the AI. Rare, and slightly alarming.'),
     regenerations: L('Hit it again', n0(regen.count) > 0
       ? `You hit regenerate or edited ${fmt(regen.count)} times${regenWhere}. The first answer was fine. You wanted a second opinion from the same brain.`
