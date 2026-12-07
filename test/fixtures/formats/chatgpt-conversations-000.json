@@ -1,0 +1,30 @@
+[
+  {
+    "id": "c-0001", "title": "Plot a sine wave", "create_time": 1733400000.5, "update_time": 1733400300.1,
+    "current_node": "n9", "default_model_slug": "gpt-4o",
+    "mapping": {
+      "root": {"id": "root", "parent": null, "children": ["n1"], "message": null},
+      "n1": {"id": "n1", "parent": "root", "children": ["n2"], "message": {"author": {"role": "system"}, "create_time": null, "recipient": "all", "content": {"content_type": "text", "parts": [""]}, "metadata": {"is_visually_hidden_from_conversation": true}}},
+      "n2": {"id": "n2", "parent": "n1", "children": ["n3"], "message": {"author": {"role": "user"}, "create_time": 1733400001, "recipient": "all", "content": {"content_type": "user_editable_context", "user_profile": "I am a teacher", "user_instructions": "Be brief"}, "metadata": {"is_user_system_message": true}}},
+      "n3": {"id": "n3", "parent": "n2", "children": ["n4"], "message": {"author": {"role": "user"}, "create_time": 1733400010, "recipient": "all", "content": {"content_type": "text", "parts": ["Plot a sine wave in python"]}, "metadata": {}}},
+      "n4": {"id": "n4", "parent": "n3", "children": ["n5"], "message": {"author": {"role": "assistant"}, "create_time": 1733400020, "recipient": "all", "content": {"content_type": "thoughts", "thoughts": [{"summary": "Planning", "content": "Use numpy and matplotlib", "finished": true}]}, "metadata": {"model_slug": "o1"}}},
+      "n5": {"id": "n5", "parent": "n4", "children": ["n6"], "message": {"author": {"role": "assistant"}, "create_time": 1733400021, "recipient": "all", "content": {"content_type": "reasoning_recap", "content": "Thought for 12 seconds"}, "metadata": {"model_slug": "o1"}}},
+      "n6": {"id": "n6", "parent": "n5", "children": ["n7"], "message": {"author": {"role": "assistant"}, "create_time": 1733400030, "recipient": "python", "content": {"content_type": "code", "language": "python", "text": "import numpy as np\nnp.sin(1)"}, "metadata": {"model_slug": "gpt-4o"}}},
+      "n7": {"id": "n7", "parent": "n6", "children": ["n8"], "message": {"author": {"role": "tool", "name": "python"}, "create_time": 1733400031, "recipient": "all", "content": {"content_type": "execution_output", "text": "0.8414709848"}, "metadata": {}}},
+      "n8": {"id": "n8", "parent": "n7", "children": ["n9", "n8b"], "message": {"author": {"role": "assistant"}, "create_time": 1733400040, "recipient": "all", "content": {"content_type": "code", "language": "python", "text": "plt.plot(x, np.sin(x))"}, "metadata": {"model_slug": "gpt-4o"}}},
+      "n8b": {"id": "n8b", "parent": "n8", "children": [], "message": {"author": {"role": "assistant"}, "create_time": 1733400041, "recipient": "all", "content": {"content_type": "text", "parts": ["Discarded regeneration"]}, "metadata": {"model_slug": "gpt-4o"}}},
+      "n9": {"id": "n9", "parent": "n8", "children": [], "message": {"author": {"role": "assistant"}, "create_time": 1733400050, "recipient": "all", "content": {"content_type": "text", "parts": ["Here is the plot. It shows one full period."]}, "metadata": {"model_slug": "gpt-4o"}}}
+    }
+  },
+  {
+    "conversation_id": "c-0002", "title": "Summarize this PDF", "create_time": 1733500000, "update_time": 1733500100, "current_node": "m5",
+    "mapping": {
+      "m1": {"id": "m1", "parent": null, "children": ["m2"], "message": {"author": {"role": "user"}, "create_time": 1733500001, "recipient": "all", "content": {"content_type": "multimodal_text", "parts": [{"content_type": "image_asset_pointer", "asset_pointer": "file-service://file-abc", "width": 700, "height": 500, "size_bytes": 1234}, "What is in this picture?"]}, "metadata": {}}},
+      "m2": {"id": "m2", "parent": "m1", "children": ["m3"], "message": {"author": {"role": "assistant"}, "create_time": 1733500005, "recipient": "browser", "content": {"content_type": "code", "language": "unknown", "text": "search(\"cats\")"}, "metadata": {}}},
+      "m3": {"id": "m3", "parent": "m2", "children": ["m4"], "message": {"author": {"role": "tool", "name": "browser"}, "create_time": 1733500006, "recipient": "all", "content": {"content_type": "tether_browsing_display", "result": "", "summary": null}, "metadata": {}}},
+      "m4": {"id": "m4", "parent": "m3", "children": ["m4b"], "message": {"author": {"role": "tool", "name": "myfiles_browser"}, "create_time": 1733500007, "recipient": "all", "content": {"content_type": "tether_quote", "domain": "paper.pdf", "url": "file-xyz", "title": "paper.pdf", "text": "Extracted pdf text that must not count"}, "metadata": {}}},
+      "m4b": {"id": "m4b", "parent": "m4", "children": ["m5"], "message": {"author": {"role": "tool"}, "create_time": 1733500008, "recipient": "all", "content": {"content_type": "system_error", "name": "ToolError", "text": "Tool failed"}, "metadata": {}}},
+      "m5": {"id": "m5", "parent": "m4b", "children": [], "message": {"author": {"role": "assistant"}, "create_time": 1733500020, "recipient": "all", "content": {"content_type": "text", "parts": ["It is a photo of a cat."]}, "metadata": {"model_slug": "gpt-4o"}}}
+    }
+  }
+]

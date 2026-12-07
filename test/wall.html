@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wall harness</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#222;color:#eee;font:14px system-ui;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px}
+#frame{height:min(80vh,820px);aspect-ratio:9/16;container-type:size;position:relative;background:#D7FF3C;overflow:hidden}
+button{padding:6px 12px;font:inherit;cursor:pointer}
+</style></head><body>
+<div><button id="pp">Pause</button> <button id="rp">Replay</button> | counts:
+<button data-n="3">3</button><button data-n="12">12</button><button data-n="300">300</button><button data-n="1284">1284</button><button data-n="5000">5000</button>
+<label><input type="checkbox" id="rm"> reduced</label> <span id="t"></span></div>
+<div id="frame"></div>
+<script type="module">
+import { mountWall } from '../js/wall.js';
+const base = ["are you stupid","I LITERALLY SAID PYTHON","bro what is this","wtf","for the 5th time stop adding comments","no. NO.","ty","are you serious right now","that's wrong. again.","learn to read","STOP ADDING EMOJIS","omg stop","you are useless","why would you do that 😡","I said TYPESCRIPT not JavaScript","what the hell is this","shut up and just give me the code","fix it. FIX IT.","are you even listening","ok that is not what i asked","dude come on","no no no no","this is garbage","can you even read","",
+ "supercalifragilisticexpialidocious".repeat(4),"لماذا أنت غبي جدا؟ أنا قلت لك مرة أخرى","This is the longest message I will ever send you and it just keeps going because I am so frustrated that you keep ignoring my instructions about the formatting of the output"];
+function gen(k){const a=[];let s=7;for(let i=0;i<k;i++){s=(s*1103515245+12345)&0x7fffffff;a.push({text:base[s%base.length],severity:1+s%3});}return a;}
+let w, frame=document.getElementById('frame'), cur=1284;
+function mount(k){ if(w) w.destroy(); cur=k; w=mountWall(frame,{instances:gen(Math.min(k,5000)),count:k,perThousand:42,topPhrases:[{phrase:'are you stupid',count:88}],thanksAfter:31,
+ kicker:'We need to talk about how you treat your coworkers.',line:'And 31 times you said thanks right after. The guilt is showing.',
+ palette:{bg:'#D7FF3C',fg:'#0E3B2E',accents:['#FF5FA2','#FFE45C','#0E3B2E','#7CE0FF','#FF6A2B']},reducedMotion:document.getElementById('rm').checked});
+ w.onDone=()=>document.getElementById('t').textContent='done'; document.getElementById('t').textContent=''; window.w=w; w.play(); }
+window.mount=mount;
+document.getElementById('pp').onclick=e=>{ if(e.target.textContent==='Pause'){w.pause();e.target.textContent='Resume'}else{w.resume();e.target.textContent='Pause'} };
+document.getElementById('rp').onclick=()=>mount(cur);
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>mount(+b.dataset.n));
+mount(1284);
+</script></body></html>

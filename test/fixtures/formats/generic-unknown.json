@@ -1,0 +1,13 @@
+{"app": "SomeChatApp", "exported": "2025-01-01",
+ "sessions": [
+  {"name": "Trip planning", "started": "2025-02-01T10:00:00Z", "log": [
+    {"from": "me", "value": "Plan 3 days in Rome", "timestamp": 1738404000},
+    {"from": "bot", "value": "Day 1: Colosseum.", "timestamp": 1738404010},
+    {"from": "system", "value": "ignored system note"}
+  ]},
+  {"title": "Solo", "log": [{"from": "me", "value": "only one message"}]},
+  {"title": "Math", "date": 1738500000000, "turns": [
+    {"speaker": "Human", "body": {"parts": ["What is 5*5?"]}},
+    {"speaker": "AI", "body": {"parts": ["25"]}}
+  ]}
+ ]}

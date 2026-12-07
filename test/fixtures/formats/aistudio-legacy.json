@@ -1,0 +1,6 @@
+{"model": "models/gemini-1.5-pro", "systemInstruction": {"parts": [{"text": "be nice"}]},
+ "contents": [
+  {"role": "user", "parts": [{"text": "Hello legacy"}]},
+  {"role": "model", "parts": [{"text": "Hi from legacy"}]},
+  {"role": "user", "parts": [{"text": "Bye"}]}
+ ]}

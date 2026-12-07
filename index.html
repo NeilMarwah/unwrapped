@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unwrapped — your year with AI, wrapped</title>
+<meta name="description" content="A Spotify-Wrapped-style recap of your year of ChatGPT, Claude and Gemini chats. Parsed on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body data-theme="lime">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<!-- 1 LANDING -->
+<section class="screen" id="s-landing" aria-labelledby="h-landing">
+  <header class="top"><span class="mark">Unwrapped</span><a class="lnk" href="?demo=1">See a demo &rarr;</a></header>
+  <div class="landing">
+    <div class="l-main">
+      <h1 id="h-landing" class="mega">Your year with AI, <span class="hl">unwrapped.</span></h1>
+      <p class="lede">Drop your ChatGPT, Claude, Gemini or AI Studio exports. Get a story about how you really talked to robots this year. Fair warning: it has receipts.</p>
+      <div class="drop" id="drop" role="group" aria-label="Upload your chat exports">
+        <div class="drop-t" id="drop-t">Drop your exports here</div>
+        <div class="drop-s" id="drop-s">.zip, .json, AI Studio files, or whole folders. As many as you like.</div>
+        <div class="row-btns">
+          <button class="btn solid" type="button" id="pick-files">Choose files</button>
+          <button class="btn" type="button" id="pick-folder">Choose folder</button>
+        </div>
+        <input type="file" id="in-files" multiple hidden>
+        <input type="file" id="in-folder" webkitdirectory hidden>
+      </div>
+      <p class="err" id="landing-err" role="alert" hidden></p>
+      <p class="priv"><b>Private by design.</b> Parsing happens on your device. Only trimmed snippets are sent to the model you choose.</p>
+    </div>
+    <aside class="l-art" aria-hidden="true">
+      <svg viewBox="0 0 100 130" class="art"><circle cx="62" cy="38" r="38" class="a1"/><rect x="0" y="78" width="100" height="10" class="a2"/><rect x="0" y="94" width="100" height="10" class="a2"/><rect x="0" y="110" width="100" height="10" class="a2"/><polygon class="a3" points="22,14 27,28 42,28 30,37 35,52 22,43 9,52 14,37 2,28 17,28"/></svg>
+    </aside>
+  </div>
+  <details class="how">
+    <summary>How do I get my data?</summary>
+    <dl>
+      <dt>ChatGPT</dt><dd>Settings &rarr; Data controls &rarr; Export data. You&rsquo;ll get an email with a zip.</dd>
+      <dt>Claude</dt><dd>Settings &rarr; Privacy &rarr; Export data. Download the zip from the email.</dd>
+      <dt>Gemini</dt><dd>Go to takeout.google.com &rarr; select My Activity &rarr; Gemini Apps &rarr; change the format to <b>JSON</b>.</dd>
+      <dt>AI Studio</dt><dd>Open Drive &rarr; the &ldquo;Google AI Studio&rdquo; folder &rarr; download it.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- 2 SETUP -->
+<section class="screen" id="s-setup" hidden aria-labelledby="h-setup">
+  <header class="top"><button class="lnk" type="button" id="setup-back">&larr; Start over</button><span class="mark">Unwrapped</span></header>
+  <div class="setup-wrap">
+    <h2 id="h-setup" class="big" tabindex="-1">Here&rsquo;s what we found.</h2>
+    <ul class="detect" id="detect" hidden aria-label="Detected files"></ul>
+    <ul class="found" id="found"></ul>
+    <div class="field">
+      <label for="year">Which year?</label>
+      <select id="year"></select>
+    </div>
+    <p class="est" id="est" aria-live="polite">Estimating&hellip;</p>
+    <div class="field">
+      <label for="key">OpenRouter API key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-&hellip;">
+      <p class="hint">Stored only in this browser (localStorage). <button type="button" class="lnk inline" id="forget">Forget key</button></p>
+    </div>
+    <label class="check"><input type="checkbox" id="premium"><span class="box" aria-hidden="true"></span><span>Sharper writing (bigger model, ~+$0.02)</span></label>
+    <p class="err" id="setup-err" role="alert" hidden></p>
+    <div class="row-btns">
+      <button class="btn solid xl" type="button" id="go">Wrap my year</button>
+      <button class="btn" type="button" id="free">No key? Make a free version (stats only)</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PROCESSING -->
+<section class="screen" id="s-proc" hidden aria-labelledby="h-proc">
+  <header class="top"><span class="mark">Unwrapped</span><button class="lnk" type="button" id="cancel">Cancel</button></header>
+  <div class="proc">
+    <svg class="spinstar" viewBox="0 0 100 100" aria-hidden="true"><polygon id="pstar" points=""/></svg>
+    <h2 id="h-proc" class="stagelabel" aria-live="polite">Reading your chats&hellip;</h2>
+    <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pfill"></i></div>
+    <p class="cost"><span id="pcost">$0.000</span> spent</p>
+  </div>
+</section>
+
+<!-- 4 PICK -->
+<section class="screen" id="s-pick" hidden aria-labelledby="h-pick">
+  <header class="top"><button class="lnk" type="button" id="pick-back">&larr; Start over</button><span class="mark">Unwrapped</span></header>
+  <div class="pick">
+    <h2 id="h-pick" class="big" tabindex="-1">Pick your cut.</h2>
+    <div class="cuts">
+      <button class="cut cut-q" type="button" id="cut-quick"><span class="cut-k">Quick</span><span class="cut-n" id="cut-quick-n">4 min</span><span class="cut-s" id="cut-quick-d">The greatest hits. Mildly humiliating.</span></button>
+      <button class="cut cut-d" type="button" id="cut-deep"><span class="cut-k">Deep</span><span class="cut-n" id="cut-deep-n">8 min</span><span class="cut-s" id="cut-deep-d">Every receipt. Every era. Every 3AM.</span></button>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="story" class="story" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

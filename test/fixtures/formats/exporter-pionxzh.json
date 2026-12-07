@@ -1,0 +1,7 @@
+{"title": "Exporter single chat", "create_time": 1736000000.25, "update_time": 1736000100.5, "conversation_id": "ex-1", "current_node": "e3", "moderation_results": [], "plugin_ids": null,
+ "mapping": {
+  "e0": {"id": "e0", "parent": null, "children": ["e1"], "message": null},
+  "e1": {"id": "e1", "parent": "e0", "children": ["e2"], "message": {"id": "e1", "author": {"role": "user", "metadata": {}}, "create_time": 1736000001, "content": {"content_type": "text", "parts": ["Explain closures"]}, "metadata": {}, "recipient": "all"}},
+  "e2": {"id": "e2", "parent": "e1", "children": ["e3"], "message": {"id": "e2", "author": {"role": "assistant", "metadata": {}}, "create_time": 1736000005, "content": {"content_type": "text", "parts": ["A closure is a function plus its scope."]}, "metadata": {"model_slug": "gpt-4"}, "recipient": "all"}},
+  "e3": {"id": "e3", "parent": "e2", "children": [], "message": {"id": "e3", "author": {"role": "user", "metadata": {}}, "create_time": 1736000009, "content": {"content_type": "text", "parts": ["Thanks"]}, "metadata": {}, "recipient": "all"}}
+ }}

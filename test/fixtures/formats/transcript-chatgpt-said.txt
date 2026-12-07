@@ -1,0 +1,11 @@
+You said:
+Write a tagline for a bakery
+
+ChatGPT said:
+Rise and shine, it's baked fresh.
+
+You said:
+shorter
+
+ChatGPT said:
+Fresh. Baked. Yours.

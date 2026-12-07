@@ -1,0 +1,10 @@
+[
+  {"header": "Gemini Apps", "title": "Prompted Explain recursion", "titleUrl": "https://gemini.google.com/app/abc", "time": "2025-06-01T12:00:00.000Z", "products": ["Gemini Apps"], "activityControls": ["Gemini Apps Activity"],
+   "safeHtmlItem": [{"html": "<p>Recursion is when a function calls <i>itself</i>.</p>"}]},
+  {"header": "Gemini Apps", "title": "Prompted Give an example", "time": "2025-06-01T12:05:00.000Z", "products": ["Gemini Apps"],
+   "safeHtmlItem": [{"html": "<p>factorial(n)</p>"}]},
+  {"header": "Gemini Apps", "title": "Used an Assistant feature", "time": "2025-06-01T12:06:00.000Z", "products": ["Gemini Apps"]},
+  {"header": "Gemini Apps", "title": "Gefragt Wie spät ist es?", "time": "2025-06-02T08:00:00.000Z", "products": ["Gemini Apps"],
+   "safeHtmlItem": [{"html": "Ich kenne die Uhrzeit nicht."}]},
+  {"header": "YouTube", "title": "Watched cats", "time": "2025-06-02T09:00:00.000Z", "products": ["YouTube"]}
+]

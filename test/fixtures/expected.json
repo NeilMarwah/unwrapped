@@ -1,0 +1,17 @@
+{
+  "chatgpt": {
+    "conversations": 400,
+    "userMessages": 2227,
+    "streakDays": 20
+  },
+  "claude": {
+    "conversations": 150,
+    "userMessages": 815
+  },
+  "gemini": {
+    "prompts": 300
+  },
+  "aistudio": {
+    "conversations": 3
+  }
+}

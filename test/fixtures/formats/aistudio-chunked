@@ -1,0 +1,15 @@
+{
+  "runSettings": {"temperature": 1, "model": "models/gemini-2.5-pro", "topP": 0.95, "maxOutputTokens": 65536},
+  "systemInstruction": {},
+  "chunkedPrompt": {
+    "chunks": [
+      {"text": "Write a limerick about tests", "role": "user", "tokenCount": 6},
+      {"text": "The model is thinking about rhymes", "role": "model", "isThought": true, "tokenCount": 7},
+      {"text": "A tester who wrote lots of tests", "role": "model", "tokenCount": 8, "finishReason": "STOP"},
+      {"text": "Made it longer", "role": "user"},
+      {"parts": [{"text": "internal thought", "thought": true}, {"text": "Now it has more lines."}], "role": "model"},
+      {"driveImage": {"id": "1abc"}, "role": "user"}
+    ],
+    "pendingInputs": [{"text": "", "role": "user"}]
+  }
+}
